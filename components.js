@@ -51,21 +51,24 @@
         if (label) label.textContent = isDark ? 'Light' : 'Dark';
     }
 
+    function setupThemeToggle() {
+        var toggle = document.querySelector('.theme-toggle');
+        if (!toggle) {
+            setTimeout(setupThemeToggle, 50);
+            return;
+        }
+        initTheme();
+        toggle.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-theme') || 'light';
+            var next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         loadComponent('header-placeholder', 'header.html');
         loadComponent('footer-placeholder', 'footer.html');
-
-        setTimeout(function () {
-            initTheme();
-            var toggle = document.querySelector('.theme-toggle');
-            if (toggle) {
-                toggle.addEventListener('click', function () {
-                    var current = document.documentElement.getAttribute('data-theme') || 'light';
-                    var next = current === 'dark' ? 'light' : 'dark';
-                    applyTheme(next);
-                });
-            }
-        }, 100);
+        setupThemeToggle();
     });
 
     initTheme();
