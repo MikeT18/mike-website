@@ -1,16 +1,18 @@
+/* Hallmark – design stamp on the first non-empty line of this CSS */
+
 :root {
     /* Color Palette */
     --primary-color: #2563eb;
-    /* Modern Blue */
     --primary-hover: #1d4ed8;
     --text-main: #1f2937;
-    /* Dark Grey */
-    --text-muted: #6b7280;
-    /* Muted Grey */
+    --text-muted: #4b5563;
     --bg-body: #f9fafb;
-    /* Lightest Grey */
-    --bg-card: #ffffff;
+    --bg-card: #f5f5f7;
     --border-color: #e5e7eb;
+    --on-primary: #f0f4ff;
+
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
     /* Spacing */
     --container-width: 1100px;
@@ -22,15 +24,27 @@
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
-body,
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: clip;
+}
+
+body {
+    font-family: var(--font-family);
     margin: 0;
     padding: 0;
     color: var(--text-main);
     background-color: var(--bg-body);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
 }
 
 img {
@@ -41,29 +55,25 @@ img {
 
 /* Skip link */
 .skip-link {
-    /* Off-canvas to the left rather than a small negative top offset — a fixed pixel offset
-       like top: -40px can be shorter than the element's actual rendered height (padding +
-       line-height here comes to roughly 46px), leaving a visible sliver at the top of every
-       page. Moving it off-screen horizontally hides it completely regardless of its height. */
     position: absolute;
     top: 8px;
     left: -9999px;
     z-index: 2000;
     background: var(--primary-color);
-    color: #fff;
-    padding: 10px 16px;
+    color: var(--on-primary);
+    padding: 8px 16px;
     border-radius: 8px;
     font-weight: 600;
 }
 
+.skip-link:active,
 .skip-link:focus {
     left: 8px;
 }
 
 /* Header */
 header {
-    background-color: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(10px);
+    background-color: var(--bg-card);
     border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
@@ -127,6 +137,7 @@ h3 {
     color: var(--text-main);
     margin-top: 0;
     letter-spacing: -0.02em;
+    text-wrap: balance;
 }
 
 h2 {
@@ -181,11 +192,10 @@ main {
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    /* Circle */
     object-fit: cover;
     flex-shrink: 0;
     box-shadow: var(--shadow-md);
-    border: 3px solid white;
+    border: 3px solid var(--bg-card);
 }
 
 .intro-text p {
@@ -208,7 +218,7 @@ main {
     border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 24px;
-    transition: all 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -217,10 +227,15 @@ main {
     box-sizing: border-box;
 }
 
+.blog-card:active,
+.blog-card:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
 .blog-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
 }
 
 .blog-card h3 {
@@ -257,7 +272,7 @@ a.blog-card {
 
 #blog-search {
     width: 100%;
-    padding: 10px 16px;
+    padding: 8px 16px;
     border: 1px solid var(--border-color);
     border-radius: 8px;
     font-size: 1rem;
@@ -269,9 +284,10 @@ a.blog-card {
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-#blog-search:focus {
+#blog-search:focus,
+#blog-search:active {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px var(--on-primary);
 }
 
 /* Filter (Issue #102) */
@@ -284,10 +300,6 @@ a.blog-card {
 }
 
 .filter-pill {
-    /* Strip native button chrome — without this, some browsers (notably Chrome/Edge on
-       Windows) keep the default grey control appearance regardless of the background/border
-       overrides below. Safari on macOS is more forgiving, which is why this only showed up
-       once deployed and viewed elsewhere. */
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -296,14 +308,12 @@ a.blog-card {
     font-weight: 600;
     padding: 8px 16px;
     border-radius: 999px;
-    /* var(--text-muted) rather than var(--border-color): the latter is only 1.24:1 against
-       white and fails the 3:1 non-text contrast minimum for a control boundary. */
     border: 1px solid var(--text-muted);
     background: var(--bg-card);
     color: var(--text-muted);
     cursor: pointer;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
 
 .filter-pill:hover {
@@ -311,15 +321,31 @@ a.blog-card {
     color: var(--primary-color);
 }
 
+.filter-pill:active,
 .filter-pill:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px var(--on-primary);
 }
 
 .filter-pill.is-active {
     background: var(--primary-color);
     border-color: var(--primary-color);
-    color: #fff;
+    color: var(--on-primary);
+}
+
+.filter-pill:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#blog-search:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .no-results {
@@ -389,18 +415,23 @@ footer {
 .button {
     display: inline-block;
     background-color: var(--primary-color);
-    color: white !important;
-    padding: 10px 20px;
+    color: var(--on-primary) !important;
+    padding: 8px 16px;
     border-radius: 8px;
     font-weight: 600;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s, transform 0.2s;
     border: 1px solid transparent;
+}
+
+.button:active,
+.button:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
 }
 
 .button:hover {
     background-color: var(--primary-hover);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
     text-decoration: none;
 }
 
@@ -411,22 +442,34 @@ footer {
 
 .callout-box {
     position: relative;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.04) 0%, rgba(29, 78, 216, 0.01) 100%);
-    border-left: 4px solid var(--primary-color);
-    border-radius: 0 16px 16px 0;
+    background: var(--bg-card);
+    border-radius: 16px;
     padding: 32px 40px;
     margin: 0;
     box-shadow: var(--shadow-sm);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: box-shadow 0.2s;
     border: 1px solid var(--border-color);
-    border-left: 4px solid var(--primary-color);
+}
+
+.callout-box:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+
+.callout-box:active,
+.callout-box:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -1px;
 }
 
 .callout-box:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(29, 78, 216, 0.03) 100%);
-    border-color: rgba(37, 99, 235, 0.2);
+    box-shadow: var(--shadow-md);
 }
 
 .callout-text {
@@ -441,7 +484,7 @@ footer {
     .profile-section {
         flex-direction: column;
         text-align: center;
-        padding: 30px 20px;
+        padding: 32px 20px;
     }
 
     .profile-img-top {
