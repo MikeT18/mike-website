@@ -503,7 +503,6 @@ footer {
 }
 
 .callout-box {
-    position: relative;
     background: var(--bg-card);
     border-radius: 16px;
     padding: 32px 40px;
@@ -511,17 +510,6 @@ footer {
     box-shadow: var(--shadow-sm);
     transition: box-shadow 0.2s;
     border: 1px solid var(--border-color);
-}
-
-.callout-box:before {
-    content: "";
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 12px;
-    height: 12px;
-    background: var(--primary-color);
-    border-radius: 2px;
 }
 
 .callout-box:active,
