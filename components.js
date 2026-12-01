@@ -30,8 +30,42 @@
             .catch(function () { /* fail silently — placeholder stays empty */ });
     }
 
+    function initTheme() {
+        var saved = localStorage.getItem('theme');
+        var preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var theme = saved || preferred;
+        applyTheme(theme);
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+        updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+        var toggle = document.querySelector('.theme-toggle');
+        if (!toggle) return;
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        toggle.querySelector('.theme-icon').textContent = isDark ? '☀️' : '🌙';
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         loadComponent('header-placeholder', 'header.html');
         loadComponent('footer-placeholder', 'footer.html');
+
+        setTimeout(function () {
+            initTheme();
+            var toggle = document.querySelector('.theme-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var current = document.documentElement.getAttribute('data-theme') || 'light';
+                    var next = current === 'dark' ? 'light' : 'dark';
+                    applyTheme(next);
+                });
+            }
+        }, 100);
     });
+
+    initTheme();
 })();
