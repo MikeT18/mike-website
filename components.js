@@ -40,14 +40,15 @@
     function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
-        updateThemeIcon();
+        updateThemeLabel();
     }
 
-    function updateThemeIcon() {
+    function updateThemeLabel() {
         var toggle = document.querySelector('.theme-toggle');
         if (!toggle) return;
         var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        toggle.querySelector('.theme-icon').textContent = isDark ? '☀️' : '🌙';
+        var label = toggle.querySelector('.theme-label');
+        if (label) label.textContent = isDark ? 'Light' : 'Dark';
     }
 
     document.addEventListener('DOMContentLoaded', function () {
