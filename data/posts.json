@@ -46,14 +46,14 @@
       "tags": "hippo government delivery leadership"
     },
     {
-      "title": "NHS Structure Game",
-      "url": "games/nhs-structure.html",
-      "date": "2026-11",
+      "title": "Why I Built an NHS Structure Game",
+      "url": "blogs/nhs-structure-game.html",
+      "date": "2026-12",
       "source": "miketattersall.com",
       "type": "government",
-      "tags": "government interactive quiz",
-      "summary": "An interactive quiz game testing your knowledge of how the NHS in England is structured. Match bodies to their roles, order key milestones, and answer true/false questions.",
-      "lastmod": "2026-11-12"
+      "tags": "government digital delivery nhs",
+      "summary": "An interactive quiz about NHS structure and why it matters for digital delivery in government services.",
+      "lastmod": "2026-12-01"
     },
     {
       "title": "The Agreeable Machine: Why your AI tools are telling you what you want to hear",
