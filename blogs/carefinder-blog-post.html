@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why I'm building CareFinder | Mike Tattersall</title>
+    <meta name="description" content="When my dad needed care after a hospital stay I didn't know where to start, so I'm building CareFinder to help people compare care services in England.">
+    <meta property="og:title" content="Why I'm building CareFinder | Mike Tattersall">
+    <meta property="og:description" content="When my dad needed care after a hospital stay I didn't know where to start, so I'm building CareFinder to help people compare care services in England.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://miketattersall.com/blogs/carefinder-blog-post.html">
+    <meta property="og:image" content="https://miketattersall.com/images/mike.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="alternate" type="application/rss+xml" title="Mike Tattersall — Blog" href="../feed.xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="header-placeholder"></div>
+
+    <main id="main-content">
+        <div class="blog-content">
+            <p><a href="../index.html">&larr; Back to the homepage</a></p>
+
+            <h2>Why I'm building CareFinder</h2>
+
+            <p>When my dad needed care after coming out of hospital, I didn't know where to start. It was confusing trying to work out what type of care he needed, and there was very little help available. I was lost.</p>
+
+            <p>He passed away in February 2026. Something like CareFinder would have been helpful over the last six years, but nobody offered us anything like it and I didn't have the time to work on my own. I'm picking it back up now.</p>
+
+            <p>CareFinder is a personal project to help people find and compare care homes and home care services in England. It's behind a login while I work on it, so it isn't public yet.</p>
+
+            <h3>The problem</h3>
+
+            <p>If you've never arranged care before, there's a lot to learn at once. You need to know what kind of care is right, what's nearby and whether any of it is good.</p>
+
+            <p>Some of that is public. The Care Quality Commission (CQC) regulates care services in England, and it inspects them and publishes ratings from Outstanding to Inadequate.</p>
+
+            <p>The overall rating can hide things. The CQC also looks at whether a service is safe, effective, caring, responsive and well-led, and each of those five areas can have its own rating. In the CQC files I'm using, 583 services are "Good" or "Outstanding" overall but "Requires Improvement" for safety.</p>
+
+            <p>I think most people choosing care for their family would want to know that, and plenty wouldn't know to look.</p>
+
+            <h3>What CareFinder does</h3>
+
+            <p>It starts with four short steps: where care is needed, what type of care, what support the person needs and what matters most to them.</p>
+
+            <figure>
+                <img src="../images/carefinder-1-priorities.png" alt="The last step of the CareFinder questions, 'What matters most to you?', with choices such as closeness, the size of the care home, gardens, food and pets.">
+                <figcaption>The last of the four steps. CareFinder says which choices change the results and which ones it has no data about.</figcaption>
+            </figure>
+
+            <p>Then it ranks the services nearby. That uses the overall CQC rating, the ratings for the areas linked to the person's needs, how old those ratings are and the distance. The safe and effective ratings count for everyone. Each result tells you why it matched and shows the rating for each of the five areas, where there is one.</p>
+
+            <figure>
+                <img src="../images/carefinder-2-results.png" alt="CareFinder results page with three made-up care homes, showing their ratings, distance and the reasons for each match.">
+                <figcaption>Example results. All the care services in these screenshots are made up.</figcaption>
+            </figure>
+
+            <p>If a service is "Good" or "Outstanding" overall but weak on safety, the result says so.</p>
+
+            <figure>
+                <img src="../images/carefinder-3-safety-warning.png" alt="A made-up service rated Good overall, with the warning 'Safe is rated Requires Improvement'.">
+                <figcaption>Rated "Good" overall, with a warning about safety.</figcaption>
+            </figure>
+
+            <p>You can save services to a shortlist, compare them side by side and print it. You also get questions to ask on a visit, based on what matters to you and on any weak or old ratings.</p>
+
+            <figure>
+                <img src="../images/carefinder-4-shortlist.png" alt="A shortlist comparing two made-up services in a table, followed by suggested questions to ask on a visit.">
+                <figcaption>Comparing a shortlist, with questions to take on a visit.</figcaption>
+            </figure>
+
+            <p>There's a guide to paying for care too. It explains when the council or the NHS might help, and every section shows where its information comes from.</p>
+
+            <figure>
+                <img src="../images/carefinder-5-paying-for-care.png" alt="The start of the CareFinder guide 'Paying for care', which says it is for England only and is general information, not advice.">
+                <figcaption>The guide to paying for care. It is general information, not financial or legal advice.</figcaption>
+            </figure>
+
+            <p>The ratings come from the CQC, but the matching and ranking are CareFinder's own. The CQC hasn't endorsed it and has no part in the order of the results.</p>
+
+            <p>It still doesn't answer my first question: what type of care my dad needed. If you're not sure, it will show you both care homes and home care, but it won't tell you which is right. The guide does explain that you can ask your council for a free care needs assessment. You'd still want advice from a professional, and to visit a place before you choose it.</p>
+
+            <h3>How it has developed</h3>
+
+            <p>I first looked at building something like this in 2020, with a few other people. AI tools weren't where they are today and I didn't have the skills to build it myself. After that I didn't have the time to take it further.</p>
+
+            <p>Thanks to the people who were involved back then, including Ameya Krishnamoorthy and Daniel Perez Cascon.</p>
+
+            <p>I have the skills now. I work at Hippo, where our AI training encourages us to put what we learn to use on real projects. I already had an idea I cared about, so I went back to it. It's still a personal project though, not a Hippo product.</p>
+
+            <p>I created the current version on 21 February 2026, starting with a first prototype that used made-up care providers. A week later I added a product specification, which set out what CareFinder should do and who it's for.</p>
+
+            <p>The biggest change came on 22 December 2026, when it became able to load real CQC data. Using the CQC's monthly files dated 1 December 2026, it can load 27,716 care homes and home care services in England.</p>
+
+            <p>A few things have changed since then:</p>
+
+            <ul>
+                <li>What you say about care needs stays in your browser. CareFinder uses the postcode and distance to find nearby services, and doesn't store your search or your shortlist on its server.</li>
+                <li>Older ratings count for a little less, and a service with no rating is no longer treated as worse than one that "Requires Improvement".</li>
+                <li>It used to ask about things everybody wants, like cleanliness and good staff. Now it asks about things people differ on. Where it has no data, such as whether a home has a garden, it gives you questions to ask.</li>
+                <li>I added the guide to paying for care, with links to official sources and free, independent advice. There's also a calculator that gives a rough estimate of how long someone could pay for a care home before the council may help.</li>
+            </ul>
+
+            <p>I've built it with Claude, an AI tool, which has written most of the code and the project documents. I decide what CareFinder should do and approve the plans.</p>
+
+            <h3>What the real data taught me</h3>
+
+            <p>Real data raised questions that the made-up providers never did.</p>
+
+            <p>What do you do with services rated Inadequate? CareFinder leaves them out of the results, but tells you how many nearby ones it left out. I didn't want them to disappear without an explanation.</p>
+
+            <p>Services also change hands. The CQC can carry over the rating given to the previous owner, and the monthly files sometimes have an old version of it. CareFinder doesn't show those ratings. It says the rating was for a previous owner and points you to the CQC website.</p>
+
+            <p>And some services have no published rating at all. CareFinder says so, because no rating doesn't mean a bad one.</p>
+
+            <h3>Where it is now</h3>
+
+            <p>It isn't ready for people to rely on. As of 23 December 2026:</p>
+
+            <ul>
+                <li>It's online but behind a login. Before I open it up I need to finish some checks, including data protection, testing with a screen reader and asking a specialist to check the guide to paying for care and the calculator.</li>
+                <li>I haven't tested the current version with people who are looking for care yet.</li>
+                <li>It doesn't send enquiries. It shows the contact details it has, so you can get in touch with a service yourself, and a link to the CQC website.</li>
+                <li>The data comes from monthly files, so a recent change to a rating could be missing.</li>
+                <li>It covers England only. Scotland, Wales and Northern Ireland have their own regulators.</li>
+            </ul>
+
+            <p>I'd rather be upfront about what it can't do yet.</p>
+
+            <h3>What comes next</h3>
+
+            <p>None of this is in CareFinder yet, and some of it may change or not happen.</p>
+
+            <p>I plan to update the CQC data every night, instead of loading files by hand each month. I also want to put links to independent help with costs next to the search results.</p>
+
+            <p>I want to add extra care housing, often called assisted living, where people have their own home with support. Retirement housing could follow, although most of it isn't in the CQC data.</p>
+
+            <p>A rating doesn't tell you what the food is like or whether there's a garden. I want to try showing short quotes from CQC reports on topics like these, starting with a small trial.</p>
+
+            <p>One day you might be able to describe your situation in your own words instead of filling in a form. That raises serious questions about privacy, safety and cost, and I need to answer those before I start.</p>
+
+            <h3>Why I'm carrying on</h3>
+
+            <p>CareFinder comes too late to help my dad, and it won't fix everything I found confusing. I think it can make one part easier though: seeing which services are nearby, how they're rated in the areas that matter to you, and why they've been suggested.</p>
+
+            <p>If you're looking for care now, use the CQC website to check a service's current ratings and read its inspection reports. Look at the rating for each area as well as the overall one.</p>
+
+            <p><a href="../index.html">&larr; Back to the homepage</a></p>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../components.js"></script>
+</body>
+
+</html>
